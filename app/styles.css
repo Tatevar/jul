@@ -1,0 +1,238 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #f6f7f9;
+  --ink: #17202a;
+  --muted: #687385;
+  --panel: #ffffff;
+  --line: #dbe1ea;
+  --accent: #1868db;
+  --accent-strong: #0f4da8;
+  --success: #16794f;
+  --danger: #bd2c2c;
+  --shadow: 0 20px 60px rgba(17, 32, 52, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(24, 104, 219, 0.12), transparent 34rem),
+    linear-gradient(135deg, #f8fafc 0%, var(--bg) 46%, #edf3ef 100%);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.todo-panel {
+  width: min(100%, 620px);
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3.8rem);
+  line-height: 0.98;
+}
+
+.todo-form {
+  display: grid;
+  gap: 8px;
+}
+
+.todo-form label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.entry-row input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 14px;
+  color: var(--ink);
+  outline: none;
+}
+
+.entry-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(24, 104, 219, 0.14);
+}
+
+.entry-row button {
+  min-width: 82px;
+  padding: 0 18px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.entry-row button:hover {
+  background: var(--accent-strong);
+}
+
+.form-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 16px;
+}
+
+.toolbar button {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  background: #f7f9fc;
+  color: var(--muted);
+}
+
+.toolbar button[aria-pressed="true"] {
+  border-color: rgba(24, 104, 219, 0.35);
+  background: rgba(24, 104, 219, 0.1);
+  color: var(--accent-strong);
+}
+
+.todo-list {
+  display: grid;
+  gap: 10px;
+  min-height: 58px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.todo-item input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--success);
+}
+
+.todo-title {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.todo-item.is-complete .todo-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.remove-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  background: #fff1f1;
+  color: var(--danger);
+}
+
+.remove-button:hover {
+  border-color: rgba(189, 44, 44, 0.28);
+}
+
+.empty-state {
+  margin: 18px 0 4px;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.todo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.todo-footer button {
+  padding: 9px 13px;
+  background: #edf2f7;
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .entry-row {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-row button {
+    min-height: 46px;
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

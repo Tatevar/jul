@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cypress Example Todo App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-panel" aria-labelledby="app-title">
+        <div class="panel-header">
+          <p class="eyebrow">Cypress sample</p>
+          <h1 id="app-title">Todo board</h1>
+        </div>
+
+        <form class="todo-form" data-cy="todo-form">
+          <label for="todo-input">New todo</label>
+          <div class="entry-row">
+            <input
+              id="todo-input"
+              data-cy="todo-input"
+              autocomplete="off"
+              placeholder="Add something to test"
+            />
+            <button type="submit" data-cy="add-todo">Add</button>
+          </div>
+          <p class="form-error" data-cy="todo-error" role="alert" hidden></p>
+        </form>
+
+        <div class="toolbar" aria-label="Todo filters">
+          <button type="button" data-cy="filter-all" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" data-cy="filter-active" data-filter="active">
+            Active
+          </button>
+          <button type="button" data-cy="filter-completed" data-filter="completed">
+            Done
+          </button>
+        </div>
+
+        <ul class="todo-list" data-cy="todo-list" aria-live="polite"></ul>
+        <p class="empty-state" data-cy="empty-state" hidden>No todos match this view.</p>
+
+        <footer class="todo-footer">
+          <span data-cy="todo-counter"></span>
+          <button type="button" data-cy="clear-completed">Clear completed</button>
+        </footer>
+      </section>
+    </main>
+
+    <script src="/main.js"></script>
+  </body>
+</html>
